@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robin's Online Magazine</title>
+</head>
+<body bgcolor="#E8F7FF">
+
+<center>
+  <h1>WELCOME TO ROBIN'S ONLINE MAGAZINE</h1>
+</center>
+
+<center>
+  <p>
+    Your one-stop portal for news, features and in-depth stories —  
+    simple, clean and made for readers.
+  </p>
+</center>
+
+<br>
+
+<center>
+  <img src="robin magazine.webp" alt="Magazine Banner" width="760" height="260">
+</center>
+
+<hr>
+
+<center><h2>Sections / Topics</h2></center>
+<center>
+  <p><strong>World</strong> | <strong>Technology</strong> | <strong>Business</strong> | <strong>Lifestyle</strong> | <strong>Sports</strong> | <strong>Culture</strong></p>
+</center>
+
+<hr>
+
+<center><h2>Featured Articles</h2></center>
+
+<center>
+<article style="width:85%; border:1px solid #ccc; padding:12px; margin-bottom:12px; background-color:#ffffff;">
+  <h3>Global Markets: What Investors Should Watch</h3>
+  <p><em>Category: Business</em> &nbsp; | &nbsp; Tags: <strong>#Markets</strong>, <strong>#Economy</strong></p>
+  <p>
+    Global markets are reacting to new policy signals and tech earnings. In this feature we break down the indicators
+    that matter — inflation trends, central bank updates, and where smart money is heading.
+  </p>
+</article>
+</center>
+
+<center>
+<article style="width:85%; border:1px solid #ccc; padding:12px; margin-bottom:12px; background-color:#ffffff;">
+  <h3>AI in Everyday Life: A Small Guide</h3>
+  <p><em>Category: Technology</em> &nbsp; | &nbsp; Tags: <strong>#AI</strong>, <strong>#Tools</strong></p>
+  <p>
+    AI assistants and smart apps are everywhere. This piece explains safe uses of AI, quick tools you can try, and tips
+    to protect your privacy while using smart services.
+  </p>
+</article>
+</center>
+
+<center>
+<article style="width:85%; border:1px solid #ccc; padding:12px; margin-bottom:12px; background-color:#ffffff;">
+  <h3>Healthy Habits: Simple Changes That Work</h3>
+  <p><em>Category: Lifestyle</em> &nbsp; | &nbsp; Tags: <strong>#Health</strong>, <strong>#Wellness</strong></p>
+  <p>
+    Tiny daily habits create big results. From sleep routines to quick home workouts, learn small steps that actually stick.
+  </p>
+</article>
+</center>
+
+<hr>
+
+<center><h2>Latest From Each Topic</h2></center>
+<center>
+  <table border="1" style="width:95%;">
+    <tr>
+      <th>Topic</th><th>Headline</th><th>Date</th>
+    </tr>
+    <tr>
+      <td>World</td><td>Climate Summit: Cities Pledge Green Targets</td><td>Nov 20, 2025</td>
+    </tr>
+    <tr>
+      <td>Technology</td><td>Open-Source Tools That Help Students</td><td>Nov 18, 2025</td>
+    </tr>
+    <tr>
+      <td>Sports</td><td>Local Teams Rally for Championship</td><td>Nov 22, 2025</td>
+    </tr>
+    <tr>
+      <td>Business</td><td>Startups That Survived Tough Times</td><td>Nov 15, 2025</td>
+    </tr>
+  </table>
+</center>
+
+<hr>
+
+<center><h2>Subscription Options</h2></center>
+
+<center>
+  <p>Choose a plan and subscribe to get weekly highlights straight to your inbox.</p>
+
+  <form onsubmit="subscribe(event)" style="background:#ffffff; padding:14px; width:80%; border-radius:8px;">
+    Your Name: <input type="text" id="sub-name" required><br><br>
+    Email: <input type="email" id="sub-email" required><br><br>
+
+    <label><input type="radio" name="plan" value="Free Weekly" checked> Free (Weekly Newsletter)</label><br>
+    <label><input type="radio" name="plan" value="Monthly Premium"> Monthly Premium (₹99/month) — ad-free + exclusive articles</label><br>
+    <label><input type="radio" name="plan" value="Yearly Premium"> Yearly Premium (₹999/year) — best value</label><br><br>
+
+    <input type="submit" value="Subscribe">
+  </form>
+</center>
+
+<center>
+  <p><strong>Note:</strong> This demo saves subscriptions in your browser (no real payments). Perfect for a project demo.</p>
+</center>
+
+<center>
+  <h3>Current Subscribers (demo)</h3>
+  <div id="sub-list" style="width:85%; text-align:left; border:1px dashed #999; padding:10px; background:#fff;"></div>
+</center>
+
+<hr>
+
+<center><h2>Contribute / Write for Us</h2></center>
+<center>
+  <p>Want to send an article? Email your pitch and a short sample to <strong>robin.magazine@example.com</strong> or use the form below.</p>
+</center>
+
+<center>
+  <form onsubmit="sendPitch(event)" style="background:#ffffff; padding:12px; width:80%; border-radius:8px;">
+    Name: <input type="text" id="pitch-name" required><br><br>
+    Email: <input type="email" id="pitch-email" required><br><br>
+    Article Title: <input type="text" id="pitch-title" required><br><br>
+    Short Pitch: <textarea id="pitch-text" rows="4" required></textarea><br><br>
+    <input type="submit" value="Send Pitch">
+  </form>
+</center>
+
+<center>
+  <div id="pitch-list" style="width:85%; text-align:left; border:1px dashed #999; padding:10px; margin-top:10px; background:#fff;"></div>
+</center>
+
+<hr>
+
+<footer>
+  <center>
+    <pre>
+Contact: 9876543210   |   Email: robin.magazine@example.com   |   Address: Near Study Point, Delhi, India
+© 2025 Robin's Online Magazine
+    </pre>
+  </center>
+</footer>
+
+<script>
+  // small demo storage for subscriptions & pitches (localStorage)
+  function loadSubscribers(){
+    var list = JSON.parse(localStorage.getItem('robins_subs') || '[]');
+    var cont = document.getElementById('sub-list');
+    cont.innerHTML = '<b>Total Subscribers:</b> ' + list.length + '<br><br>';
+    if(list.length === 0){ cont.innerHTML += '<em>No subscribers yet.</em>'; return; }
+    list.forEach(function(s,i){
+      cont.innerHTML += (i+1) + '. ' + escapeHtml(s.name) + ' — ' + escapeHtml(s.email) + ' (' + escapeHtml(s.plan) + ')<br>';
+    });
+  }
+
+  function subscribe(e){
+    e.preventDefault();
+    var name = document.getElementById('sub-name').value.trim();
+    var email = document.getElementById('sub-email').value.trim();
+    var planEls = document.getElementsByName('plan');
+    var plan = 'Free Weekly';
+    for(var i=0;i<planEls.length;i++) if(planEls[i].checked) plan = planEls[i].value;
+    if(name === '' || email === '') return;
+    var list = JSON.parse(localStorage.getItem('robins_subs') || '[]');
+    // avoid duplicates by email (demo)
+    for(var j=0;j<list.length;j++){ if(list[j].email === email){ alert('Email already subscribed (demo).'); return; } }
+    list.push({name: name, email: email, plan: plan, date: new Date().toLocaleString()});
+    localStorage.setItem('robins_subs', JSON.stringify(list));
+    document.getElementById('sub-name').value = '';
+    document.getElementById('sub-email').value = '';
+    loadSubscribers();
+    alert('Thanks! Subscribed (demo).');
+  }
+
+  function loadPitches(){
+    var list = JSON.parse(localStorage.getItem('robins_pitches') || '[]');
+    var cont = document.getElementById('pitch-list');
+    cont.innerHTML = '<b>Total Pitches:</b> ' + list.length + '<br><br>';
+    if(list.length === 0){ cont.innerHTML += '<em>No pitches yet.</em>'; return; }
+    list.forEach(function(p,i){
+      cont.innerHTML += (i+1) + '. ' + escapeHtml(p.name) + ' — "' + escapeHtml(p.title) + '"<br>&nbsp;&nbsp;' + escapeHtml(p.text) + '<br><br>';
+    });
+  }
+
+  function sendPitch(e){
+    e.preventDefault();
+    var name = document.getElementById('pitch-name').value.trim();
+    var email = document.getElementById('pitch-email').value.trim();
+    var title = document.getElementById('pitch-title').value.trim();
+    var text = document.getElementById('pitch-text').value.trim();
+    if(!name||!email||!title||!text) return;
+    var list = JSON.parse(localStorage.getItem('robins_pitches') || '[]');
+    list.push({name:name,email:email,title:title,text:text,when:new Date().toLocaleString()});
+    localStorage.setItem('robins_pitches', JSON.stringify(list));
+    document.getElementById('pitch-name').value='';
+    document.getElementById('pitch-email').value='';
+    document.getElementById('pitch-title').value='';
+    document.getElementById('pitch-text').value='';
+    loadPitches();
+    alert('Pitch sent (demo).');
+  }
+
+  // small html-escape
+  function escapeHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // initialize
+  document.addEventListener('DOMContentLoaded', function(){
+    loadSubscribers();
+    loadPitches();
+  });
+</script>
+
+</body>
+</html>
